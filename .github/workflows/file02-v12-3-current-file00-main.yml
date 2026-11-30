@@ -20,12 +20,13 @@ env:
 
 jobs:
   file00-main-wordpress-integration:
-    name: File00 ${{ matrix.owner.label }} exact compatibility
+    name: File00 ${{ matrix.owner.label }} / WordPress ${{ matrix.wordpress }} exact compatibility
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
+        wordpress: ['7.0.1','7.1.5']
         owner:
           - {label: main-1.2.44, sha: '1fad051c86d530d558be3eb1890d3c6e67bce6e8', version: '1.2.44'}
           - {label: draft-1.2.47, sha: '5a8fea59e660f35f9a36c3c5a9956253825a824f', version: '1.2.47'}
@@ -33,6 +34,7 @@ jobs:
     env:
       FILE00_PINNED_SHA: ${{ matrix.owner.sha }}
       FILE00_VERSION: ${{ matrix.owner.version }}
+      WP_VERSION: ${{ matrix.wordpress }}
     services:
       mariadb:
         image: mariadb:11.4
@@ -75,14 +77,14 @@ jobs:
           coverage: none
           tools: none
           extensions: mysqli,openssl
-      - name: Create disposable WordPress 7.0.1 and install exact sources
+      - name: Create disposable WordPress ${{ matrix.wordpress }} and install exact sources
         run: |
           set -euo pipefail
           curl -fsSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /tmp/wp
           chmod +x /tmp/wp
           mkdir -p /tmp/wordpress
-          /tmp/wp core download --version=7.0.1 --path=/tmp/wordpress --quiet
-          test "$(/tmp/wp core version --path=/tmp/wordpress)" = '7.0.1'
+          /tmp/wp core download --version="$WP_VERSION" --path=/tmp/wordpress --quiet
+          test "$(/tmp/wp core version --path=/tmp/wordpress)" = "$WP_VERSION"
           /tmp/wp config create --dbname=wordpress --dbuser=wordpress --dbpass=wordpress --dbhost=127.0.0.1:3306 --path=/tmp/wordpress --skip-check --quiet
           /tmp/wp config set WP_ENVIRONMENT_TYPE 'staging' --type=constant --path=/tmp/wordpress
           /tmp/wp config set SMC_MASTER_KEY 'disposable-file00-exact-main-master-key' --type=constant --path=/tmp/wordpress
@@ -141,7 +143,7 @@ jobs:
           import json, os, sys
           evidence=json.load(open(sys.argv[1],encoding='utf-8'))
           assert evidence['schema']=='sauth.live-reality-freeze.readonly.v1'
-          assert evidence['runtime']['wordpress']=='7.0.1'
+          assert evidence['runtime']['wordpress']==os.environ['WP_VERSION']
           assert evidence['plugins']['File02-standard']['active_site'] is True
           assert evidence['plugins']['File00']['active_site'] is True
           assert evidence['plugins']['File02-standard']['source']['main_php_sha256']
