@@ -27,6 +27,7 @@ fido_need(($exception['status']??'')==='unavailable'&&($exception['hardware_back
 $GLOBALS['fido_result']=['verified'=>true,'status'=>'fido_certified_l1','trust_level'=>'hardware','hardware_backed'=>'false','revoked'=>false];
 $hardwareString=SAUTH_FIDO_Trust::assess($aaguid,'packed');
 fido_need(($hardwareString['hardware_backed']??null)===false,'truthy string false hardware claim accepted');
+fido_need(($hardwareString['trust_level']??'')==='unverified','hardware trust level survived without a strict hardware-backed proof');
 $GLOBALS['fido_result']=['verified'=>true,'status'=>'revoked','trust_level'=>'hardware','hardware_backed'=>true,'revoked'=>false];
 $revoked=SAUTH_FIDO_Trust::assess($aaguid,'packed');
 fido_need(($revoked['status']??'')==='revoked'&&($revoked['trust_level']??'')==='blocked'&&($revoked['hardware_backed']??null)===false,'revoked authenticator trusted');

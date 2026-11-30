@@ -32,6 +32,7 @@ final class SAUTH_FIDO_Trust {
 		$hardware_backed = ! $revoked && $certified && true === ( $metadata['hardware_backed'] ?? null ) && in_array( $level, array( 'hardware','high' ), true );
 		if ( ! in_array( $level, array( 'unverified','standard','high','hardware' ), true ) ) { $level = 'unverified'; }
 		if ( ! $revoked && ! $certified ) { $level = 'unverified'; }
+		if ( 'hardware' === $level && ! $hardware_backed ) { $level = 'unverified'; }
 		return array(
 			'status'          => $revoked ? 'revoked' : $status,
 			'trust_level'     => $revoked ? 'blocked' : $level,
