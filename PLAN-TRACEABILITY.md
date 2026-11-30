@@ -1,3 +1,15 @@
+# ۳۰ نومبر ۲۰۲۶ء — تازہ V12.3 Traceability Checkpoint
+
+تازہ source review HEAD: `90e97b46bce34be370730c2a406b5d95f80f04db`؛ PR #29 Draft، Unmerged، Undeployed۔ چھ Source-level defect families کی اصلاح اور 16/16 exact-head workflows کی کامیابی درج ہے۔ چار اصلاحات کے pre-fix RED evidence موجود ہیں؛ دو اصلاحات source-review کے بعد نئی منفی Regression Tests کے ساتھ درست کی گئیں، مگر ان کے لیے الگ pre-fix RED run محفوظ نہیں۔
+
+اصل 48 requirement IDs، ان کی class، owner، source_state اور acceptance truth تبدیل نہیں کیے گئے: 28 `implemented_candidate`، 20 جزوی/Owner/Acceptance-gated، 0 independent production acceptances۔ یہ 20 IDs ثابت شدہ bugs کی تعداد نہیں۔
+
+File00 main اور PR66 candidate کے ساتھ WordPress 7.0.1 اور 7.1.5 پر چھ disposable integration jobs کامیاب ہیں۔ یہ Hostinger Staging یا Live acceptance نہیں۔ Connected live domain پر File00/File02 plugin، tables اور version markers نہیں ملے؛ File01 2.0.1 فعال ہے، جس کے directory نام میں `STAGING-ONLY-NOT-FOR-LIVE` شامل ہے۔ تفصیلی evidence: `review-evidence/F02-V12.3-2026-11-30-DEEP-AUDIT.md` اور `review-evidence/F02-V12.3-2026-11-30-LIVE-REALITY-FREEZE.md`۔
+
+**48/48 Production acceptance کا دعویٰ ممنوع؛ 0 Live defects resolved۔ Exact deployed code ابھی unverified ہے؛ repository-based diagnosis provisional ہے۔**
+
+---
+
 
 # 26 November 2026 — Four-workstream recovery and five-owner integration checkpoint
 

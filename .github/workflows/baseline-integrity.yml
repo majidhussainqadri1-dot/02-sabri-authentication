@@ -135,7 +135,10 @@ jobs:
             tests/complete-plan-unit.php
             tests/passkey-webauthn-unit.php
             tests/three-plan-completion-unit.php
+            tests/r358-recovery-owner-failure-regression.php
+            tests/security/fido-trust-provider-failfirst.php
             tests/modern-auth-24-unit.php
+            tests/security/fido-trust-provider-failfirst.php
             tests/storage-migration-unit.php
             tests/r291-r300-review-regression.php
             tests/r299-cross-flow-regression.php

@@ -88,26 +88,34 @@
   "status": {
     "specified": "complete",
     "coded": "modern_auth_24_candidate",
-    "packaged": "pending_exact_head",
-    "automated_qa": "pending_exact_head",
+    "packaged": "source_candidate_packaged_exact_head",
+    "automated_qa": "16_of_16_exact_head_workflows_success",
     "staging_accepted": false,
     "live_deployed": false,
     "operational": false
   },
   "external_gates": [
-    "Exact-head File 02 1.4.0 CI on PHP 7.4/8.3",
-    "Exact-head File 00 1.2.44 / File 02 1.4.0 WordPress/MariaDB integration",
-    "Deterministic File 02 1.4.0 package and clean-extract parity",
-    "Hostinger staging fresh-install and upgrade migration from deployed File 02 1.3.x",
-    "Real production-domain WebAuthn conditional mediation, hybrid authenticators and browser credential signals",
-    "Real Google OAuth and optional FedCM provider verification",
-    "Configured DPoP verifier and FIDO metadata provider acceptance where enabled",
-    "Security/privacy/IDOR/replay/race/accessibility/performance acceptance",
-    "Backup/restore and rollback rehearsal",
-    "Founder staging and production authorization"
+    "File00 canonical recovery owner: sauth_apply_recovery_change_v1 (not registered in inspected File00 main/candidate source)",
+    "File00 canonical collision owner: sauth_resolve_collision_case_v1 (not registered in inspected File00 main/candidate source)",
+    "File00 canonical lockdown recovery authorization: sauth_lockdown_recovery_authorize_v1 (not registered in inspected File00 main/candidate source)",
+    "Real DPoP/JOSE signature verifier acceptance and configuration",
+    "Trusted FIDO Metadata Service, attestation trust chain and browser authenticator acceptance",
+    "Real FedCM Identity Provider server verifier, client registration and browser mediation",
+    "Optional breached-password prefix provider policy approval and real opt-in acceptance",
+    "Real Google OAuth, SMTP/email delivery, WebAuthn conditional mediation and hybrid authenticator browser tests",
+    "Urdu/Arabic RTL WCAG 2.2 AA independent accessibility acceptance",
+    "p75/p95 performance measurement on approved staging with adequate sample",
+    "Hostinger Staging fresh-install, upgrade/migration where applicable, backup/restore and rollback rehearsal",
+    "Independent File19/20/24/25/26 owner acceptance and cross-file operational signoff",
+    "Founder staging/production GO, controlled deployment, live re-test and deployed-byte parity"
   ],
   "review_line": "X24-modern-authentication-24",
-  "cross_file_blockers": [],
+  "cross_file_blockers": [
+    "File00 recovery owner hook missing in inspected current main and PR66 candidate source",
+    "File00 generic collision owner hook missing in inspected current main and PR66 candidate source",
+    "File00 lockdown recovery authorization hook missing in inspected current main and PR66 candidate source",
+    "File01 active production plugin directory is named STAGING-ONLY-NOT-FOR-LIVE; separate File01 governance review required"
+  ],
   "cross_file_integration_evidence": {
     "status": "pending_exact_head",
     "workflow_run_id": 0,
@@ -115,20 +123,24 @@
     "file02_runtime": "1.4.0",
     "file02_database": "1.4.0",
     "file02_passkey_schema": "1.1.0",
+    "file00_main_sha": "1fad051c86d530d558be3eb1890d3c6e67bce6e8",
+    "file00_main_runtime": "1.2.44",
+    "file00_candidate_shas": [
+      "5a8fea59e660f35f9a36c3c5a9956253825a824f",
+      "42c95b957de5cee28152763bb00074e23c3da6db"
+    ],
+    "file00_candidate_runtime": "1.2.47",
+    "wordpress_versions": [
+      "7.0.1",
+      "7.1.5"
+    ],
+    "mariadb": "11.4",
+    "matrix_jobs": 6,
+    "matrix_jobs_success": 6,
+    "scope": "Frozen R334 compatibility identity for the original File00 1.2.44 workflow; latest exact-head matrix evidence is stored separately below.",
     "file00_sha": "738aa2ab4b8be3d6cfdb3ecd46c88aa8d9ece3a0",
     "file00_runtime": "1.2.44",
-    "wordpress": "7.0",
-    "mariadb": "11.4",
-    "scope": "Exact-head integration must preserve all R343 and earlier File 00/File 02 boundaries while proving the additive Modern Authentication 24 schema, passkey 1.1.0 migration and canonical routes. Repository evidence is not live evidence.",
-    "required_proofs": [
-      "fresh activation and exact runtime/schema markers",
-      "upgrade from prior 1.3.x / passkey 1.0.1 to DB 1.4.0 / passkey 1.1.0 without data loss",
-      "three Modern Auth tables and passkey trust columns materialize idempotently",
-      "all nine canonical account types and File 00 page-key parity remain intact",
-      "R341 legacy email reconciliation and R343 draft completion sign-in remain intact",
-      "related-origin manifest, security route and collision route are registered",
-      "final paired runtime/schema boundary verification"
-    ]
+    "wordpress": "7.0"
   },
   "pre_route_fix_cross_file_integration_evidence": {
     "status": "repository_integration_green",
@@ -144,26 +156,29 @@
     "scope": "Historical pre-route-fix evidence only; it does not prove File 02 1.3.4."
   },
   "release_integrity_evidence": {
-    "status": "pending_exact_head",
-    "workflow_run_id": 0,
-    "file02_sha": "",
+    "status": "success_exact_head",
+    "workflow_run_id": 46421984154,
+    "file02_sha": "90e97b46bce34be370730c2a406b5d95f80f04db",
     "file02_runtime": "1.4.0",
     "php": [
       "7.4",
       "8.3"
     ],
-    "deterministic_package": false,
-    "clean_extract_parity": false
+    "deterministic_package": true,
+    "clean_extract_parity": true,
+    "package_sha256": "92f82193c65fad20c79467f7142ae2cf1b0cfc8e7e93012672d749135f8270f8",
+    "artifact_id": 15379791845,
+    "artifact_size_bytes": 244030
   },
   "review_integrity_evidence": {
-    "status": "pending_exact_head",
-    "workflow_run_id": 0,
-    "file02_sha": ""
+    "status": "success_exact_head",
+    "workflow_run_id": 46421983965,
+    "file02_sha": "90e97b46bce34be370730c2a406b5d95f80f04db"
   },
   "canonical_storage_docs_evidence": {
-    "status": "pending_exact_head",
-    "workflow_run_id": 0,
-    "file02_sha": ""
+    "status": "success_exact_head",
+    "workflow_run_id": 46421983690,
+    "file02_sha": "90e97b46bce34be370730c2a406b5d95f80f04db"
   },
   "prior_cross_file_integration_evidence": {
     "status": "repository_integration_green",
@@ -183,7 +198,7 @@
   "authentication_assurance_v2_version": "2.0.0",
   "shared_signals_contract_version": "1.0.0",
   "modern_auth_24": {
-    "status": "repository_coding_candidate_qa_pending",
+    "status": "repository_candidate_source_reviewed_and_ci_green_external_acceptance_pending",
     "governing_amendment": "SSH-F02-AMD-2026-08-08-X24 / File 02 Master Plan v2.0",
     "features": "F02-X-24-001..024",
     "runtime_classes": [
@@ -205,33 +220,106 @@
       "/.well-known/webauthn",
       "/account-passkeys/"
     ],
-    "external_adapters": "DPoP signature verification, FIDO metadata, FedCM IdP verification and credential exchange remain fail-closed until configured and staging-accepted"
+    "external_adapters": "DPoP signature verification, FIDO metadata, FedCM IdP verification, File00 recovery/collision/lockdown owner callbacks and optional breach-prefix provider remain fail-closed until configured and independently staging-accepted."
   },
   "v12_3_working_candidate": {
     "governance": "Sabri Website Master Plan V12.3; File02 V12.3 Comprehensive Execution Plan v1.0",
-    "status": "draft_qa_in_progress_NOT_RELEASE_ACCEPTED",
-    "actual_branch": "agent/file02-v12-3-safety-integration-20261114",
-    "pull_request": 28,
-    "based_on_pr26_sha": "78792b29c5cc2a5d4ed0b961607f8073780742e4",
-    "integrated_pr27_sha": "7c53f6d7c1b49df9469b2b209c36a1360cc3341c",
+    "status": "draft_source_candidate_CI_green_NOT_RELEASE_ACCEPTED",
+    "actual_branch": "audit/f02-v123-lockdown-metadata-20261128",
+    "pull_request": 29,
+    "branch_base": "agent/file02-v12-3-safety-integration-20261114",
+    "branch_base_sha": "84f0a9490f5908a3609d6c89f4dbfb96b458f43d",
+    "source_review_head": "90e97b46bce34be370730c2a406b5d95f80f04db",
     "repository_main_at_review": "224c39bcb8c28f77504c7348dbad41226753c7e8",
     "file00_current_main_at_review": "1fad051c86d530d558be3eb1890d3c6e67bce6e8",
-    "exact_final_candidate_commit": "must_resolve_from_branch_HEAD_at_review_or_packaging; not self-referential",
+    "file00_current_pr66_head": "42c95b957de5cee28152763bb00074e23c3da6db",
+    "exact_final_candidate_commit": "Resolve from PR #29 branch HEAD after evidence-only documentation commit; this object intentionally avoids self-referential SHA.",
     "requirements_48": {
       "FR": 12,
       "NFR": 10,
       "CEN": 2,
       "X24": 24,
+      "source_implemented_candidate": 28,
+      "partial_or_owner_gated": 20,
       "production_acceptances_verified": 0
+    },
+    "automated_qa": {
+      "pull_request_workflows": 16,
+      "success": 16,
+      "failure": 0,
+      "source_head": "90e97b46bce34be370730c2a406b5d95f80f04db",
+      "php": [
+        "7.4",
+        "8.3"
+      ],
+      "file00_wp_matrix_jobs": 6,
+      "file00_wp_matrix_success": 6,
+      "wordpress_versions": [
+        "7.0.1",
+        "7.1.5"
+      ],
+      "mariadb": "11.4"
+    },
+    "package": {
+      "name": "02-sabri-authentication-1.4.0-SOURCE-CANDIDATE.zip",
+      "sha256": "92f82193c65fad20c79467f7142ae2cf1b0cfc8e7e93012672d749135f8270f8",
+      "artifact_id": 15379791845,
+      "size_bytes": 244030,
+      "clean_extract_byte_parity": "match"
+    },
+    "source_defect_corrections": {
+      "total": 6,
+      "red_first_proven": 4,
+      "source_review_detected_with_new_regression_but_no_separate_prefixed_red_run": 2,
+      "live_defects_resolved": 0
     },
     "staging_accepted": false,
     "live_deployed": false,
     "live_retested": false,
     "package_deployed_parity_verified": false,
-    "live_deployed_version": "UNVERIFIED",
-    "live_db_version": "UNVERIFIED",
-    "live_migration_state": "UNVERIFIED",
+    "live_deployed_version": "File02 not found in connected live plugin inventory or expected plugin directory",
+    "live_db_version": "No sauth_* tables or sauth_* version options found",
+    "live_migration_state": "No File02 migration marker/table found",
     "source_traceability": "review-evidence/F02-V12.3-2026-11-14-48-ID-SOURCE-TRACEABILITY.json",
-    "source_only_notice": "Earlier candidate_branch and review_line fields are historical CI baseline identities, not this Draft PR's working head. Do not infer live from repo CI."
+    "live_freeze": "review-evidence/F02-V12.3-2026-11-30-LIVE-REALITY-FREEZE.md",
+    "deep_audit": "review-evidence/F02-V12.3-2026-11-30-DEEP-AUDIT.md",
+    "source_only_notice": "PR #29 is a Draft stacked review candidate, not main or deployed code. The connected live site has File01 active but File00/File02 absent. Do not infer deployment from GitHub CI. Exact deployed code ابھی unverified ہے؛ repository-based diagnosis provisional ہے۔"
+  },
+  "deep_audit_2026_11_30": {
+    "source_head": "90e97b46bce34be370730c2a406b5d95f80f04db",
+    "pr": 29,
+    "branch": "audit/f02-v123-lockdown-metadata-20261128",
+    "source_defect_families_fixed": 6,
+    "red_first_proven": 4,
+    "review_detected_with_regression_added": 2,
+    "pr_workflows_success": "16/16",
+    "wp_file00_matrix_success": "6/6",
+    "package_sha256": "92f82193c65fad20c79467f7142ae2cf1b0cfc8e7e93012672d749135f8270f8",
+    "artifact_id": 15379791845,
+    "production_acceptances_verified": 0,
+    "live_defects_resolved": 0
+  },
+  "latest_cross_file_integration_evidence": {
+    "status": "repository_integration_green_exact_head",
+    "workflow_run_id": 46421983770,
+    "file02_sha": "90e97b46bce34be370730c2a406b5d95f80f04db",
+    "file02_runtime": "1.4.0",
+    "file02_database": "1.4.0",
+    "file02_passkey_schema": "1.1.0",
+    "file00_main_sha": "1fad051c86d530d558be3eb1890d3c6e67bce6e8",
+    "file00_main_runtime": "1.2.44",
+    "file00_candidate_shas": [
+      "5a8fea59e660f35f9a36c3c5a9956253825a824f",
+      "42c95b957de5cee28152763bb00074e23c3da6db"
+    ],
+    "file00_candidate_runtime": "1.2.47",
+    "wordpress_versions": [
+      "7.0.1",
+      "7.1.5"
+    ],
+    "mariadb": "11.4",
+    "matrix_jobs": 6,
+    "matrix_jobs_success": 6,
+    "scope": "Latest disposable GitHub CI evidence only; no Hostinger Staging, Live deployment or owner approval inferred."
   }
 }

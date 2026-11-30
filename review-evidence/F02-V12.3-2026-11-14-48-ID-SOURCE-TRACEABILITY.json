@@ -2,7 +2,7 @@
   "schema": "sabri.file02.v12.3.traceability.v1",
   "plan": "Sabri-Website-Master-Plan-V12.3.docx",
   "plan_work_order": "File02-V12.3-Comprehensive-Execution-Plan-v1.0.docx",
-  "inspected_candidate_sha": "a2aa406b1238931aa767eed4f97f6a504c70878e",
+  "inspected_candidate_sha": "90e97b46bce34be370730c2a406b5d95f80f04db",
   "methodology": "Author-supplied V12.3 requirement identity, recorded source candidate, exact GitHub tree path existence; source/test paths are trace pointers only and NOT proof of behavior or independent production acceptance.",
   "summary": {
     "requirements": 48,
@@ -20,7 +20,8 @@
       "test": [
         "tests/registration-authentication-unit.php",
         "tests/r331-account-taxonomy-parity-regression.php",
-        "tests/account-safety-guidance.php"
+        "tests/account-safety-guidance.php",
+        "tests/r359-account-owner-subject-regression.php"
       ],
       "acceptance": "not_verified",
       "gate": "source+owner+CI+staging+live",
@@ -36,7 +37,8 @@
         "includes/class-sauth-email-verification-reconciler.php"
       ],
       "test": [
-        "tests/r341-email-verification-legacy-reconciliation-regression.php"
+        "tests/r341-email-verification-legacy-reconciliation-regression.php",
+        "tests/r359-account-owner-subject-regression.php"
       ],
       "acceptance": "not_verified",
       "gate": "source+owner+CI+staging+live",
@@ -150,7 +152,8 @@
         "includes/class-sa-membership-adapter.php"
       ],
       "test": [
-        "tests/r343-live-draft-completion-login-regression.php"
+        "tests/r343-live-draft-completion-login-regression.php",
+        "tests/r359-account-owner-subject-regression.php"
       ],
       "acceptance": "not_verified",
       "gate": "source+owner+CI+staging+live",
@@ -540,7 +543,8 @@
         "includes/class-sauth-security-orchestrator.php"
       ],
       "test": [
-        "tests/security/lockdown-postcondition-failfirst.php"
+        "tests/security/lockdown-postcondition-failfirst.php",
+        "tests/r358-recovery-owner-failure-regression.php"
       ],
       "acceptance": "not_verified",
       "gate": "source+owner+CI+staging+live",
@@ -727,7 +731,8 @@
         "includes/class-sauth-fido-trust.php"
       ],
       "test": [
-        "tests/modern-auth-24-unit.php"
+        "tests/modern-auth-24-unit.php",
+        "tests/security/fido-trust-provider-failfirst.php"
       ],
       "acceptance": "not_verified",
       "gate": "real trusted FIDO metadata and attestation validation",
@@ -784,5 +789,156 @@
       "dependency": null
     }
   ],
-  "note_nfr004": "V12.3 offline metrics tooling added to candidate; this is NOT a captured lab/field latency measurement or production acceptance."
+  "note_nfr004": "V12.3 offline metrics tooling added to candidate; this is NOT a captured lab/field latency measurement or production acceptance.",
+  "review_checkpoint": {
+    "review_date": "2026-11-30",
+    "source_head": "90e97b46bce34be370730c2a406b5d95f80f04db",
+    "pull_request": 29,
+    "branch": "audit/f02-v123-lockdown-metadata-20261128",
+    "pr_state": "draft_unmerged_undeployed",
+    "exact_head_workflows": {
+      "total": 16,
+      "success": 16,
+      "failure": 0
+    },
+    "wordpress_file00_matrix": {
+      "jobs": 6,
+      "success": 6,
+      "wordpress": [
+        "7.0.1",
+        "7.1.5"
+      ],
+      "mariadb": "11.4"
+    },
+    "package_sha256": "92f82193c65fad20c79467f7142ae2cf1b0cfc8e7e93012672d749135f8270f8",
+    "artifact_id": 15379791845,
+    "source_defect_families_fixed": 6,
+    "red_first_proven": 4,
+    "review_detected_with_new_regression_but_no_separate_red_run": 2,
+    "production_acceptances_verified": 0,
+    "live_defects_resolved": 0
+  },
+  "correction_history": [
+    {
+      "id": "F02-CORR-001",
+      "area": "Breach-prefix response",
+      "status": "fixed_candidate",
+      "source": [
+        "includes/class-sauth-password-safety.php"
+      ],
+      "tests": [
+        "tests/security/breach-prefix-provider-failfirst.php"
+      ],
+      "pre_fix_red_run": 46123603930,
+      "post_fix_run": 46123646473,
+      "verification_head": "90e97b46bce34be370730c2a406b5d95f80f04db"
+    },
+    {
+      "id": "F02-CORR-002",
+      "area": "FedCM provider subject and strict verification",
+      "status": "fixed_candidate",
+      "source": [
+        "includes/class-sauth-modern-auth.php"
+      ],
+      "tests": [
+        "tests/security/fedcm-nonce-once-mock.php"
+      ],
+      "pre_fix_red_run": 46123801186,
+      "verification_head": "90e97b46bce34be370730c2a406b5d95f80f04db"
+    },
+    {
+      "id": "F02-CORR-003",
+      "area": "CAEP/RISC strict verified context",
+      "status": "fixed_candidate",
+      "source": [
+        "includes/class-sauth-shared-signals.php"
+      ],
+      "tests": [
+        "tests/security/shared-signal-strict-envelope.php"
+      ],
+      "pre_fix_red_run": 46124083036,
+      "post_fix_run": 46124130973,
+      "verification_head": "90e97b46bce34be370730c2a406b5d95f80f04db"
+    },
+    {
+      "id": "F02-CORR-004",
+      "area": "File00 account owner subject binding",
+      "status": "fixed_candidate",
+      "source": [
+        "includes/class-sauth-account-contract.php"
+      ],
+      "tests": [
+        "tests/r359-account-owner-subject-regression.php",
+        "tests/plan-harmonization-unit.php"
+      ],
+      "pre_fix_red_run": 46124282032,
+      "post_fix_assertions": "36/36 per PHP runtime (7.4 and 8.3)",
+      "verification_head": "90e97b46bce34be370730c2a406b5d95f80f04db"
+    },
+    {
+      "id": "F02-CORR-005",
+      "area": "FIDO metadata strict typing and trust-level consistency",
+      "status": "fixed_candidate",
+      "source": [
+        "includes/class-sauth-fido-trust.php",
+        "includes/class-sauth-passkeys.php",
+        "includes/class-sauth-passkey-runtime.php"
+      ],
+      "tests": [
+        "tests/security/fido-trust-provider-failfirst.php",
+        "tests/modern-auth-24-unit.php"
+      ],
+      "pre_fix_red_run": null,
+      "pre_fix_note": "Detected by source review; regression added with correction, no separate pre-fix runtime RED run recorded.",
+      "verification_head": "90e97b46bce34be370730c2a406b5d95f80f04db"
+    },
+    {
+      "id": "F02-CORR-006",
+      "area": "Emergency lockdown release postcondition",
+      "status": "fixed_candidate",
+      "source": [
+        "includes/class-sauth-security-orchestrator.php"
+      ],
+      "tests": [
+        "tests/r358-recovery-owner-failure-regression.php",
+        "tests/security/lockdown-postcondition-failfirst.php"
+      ],
+      "pre_fix_red_run": null,
+      "pre_fix_note": "Detected by source review; malformed inactive-row regressions added with correction, no separate pre-fix runtime RED run recorded.",
+      "verification_head": "90e97b46bce34be370730c2a406b5d95f80f04db"
+    }
+  ],
+  "latest_live_snapshot": {
+    "checked_at_utc": "2026-11-30T12:42:04.397Z",
+    "site_url": "https://sabrihomeopathy.com",
+    "wordpress": "7.1.5",
+    "php": "8.3.37",
+    "file01": {
+      "version": "2.0.1",
+      "schema": "1.2.0",
+      "contract": "2.0.0",
+      "state": "active",
+      "plugin_directory": "File01-SystemCheck-Authorization-STAGING-ONLY-NOT-FOR-LIVE-JQlgnEy266z7cuD0"
+    },
+    "file00": {
+      "plugin_inventory": "not_found",
+      "expected_directory": "not_found",
+      "tables": 0,
+      "version_options": "not_found"
+    },
+    "file02": {
+      "plugin_inventory": "not_found",
+      "expected_directory": "not_found",
+      "tables": 0,
+      "version_options": "not_found"
+    },
+    "spf_migrations_rows": 0,
+    "spf_modules_rows": 1,
+    "spf_modules_only_file01": true,
+    "live_retest": false,
+    "deployment_parity": false,
+    "exact_deployed_code": "unverified",
+    "no_live_mutations": true,
+    "warning": "Exact deployed code ابھی unverified ہے؛ repository-based diagnosis provisional ہے۔"
+  }
 }

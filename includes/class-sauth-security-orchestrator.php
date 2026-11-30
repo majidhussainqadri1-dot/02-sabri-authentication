@@ -113,8 +113,27 @@ final class SAUTH_Security_Orchestrator {
 	}
 
 	public static function authentication_blocked( $user_id ) {
-		$state = get_user_meta( absint($user_id), self::LOCKDOWN_META, true );
-		return is_array($state) && ! empty($state['active']);
+		$user_id = absint($user_id);
+		if ( ! $user_id ) { return false; }
+		// The generation-release boundary requires a sole, unambiguous row.
+		// Never let the first of conflicting rows hide an active lockdown.
+		$states = get_user_meta( $user_id, self::LOCKDOWN_META, false );
+		if ( ! is_array($states) || count($states) > 1 ) { return true; }
+		if ( array() === $states ) { return false; }
+		$state = reset($states);
+		if ( ! is_array( $state ) ) { return true; }
+		if ( true === ( $state['active'] ?? null ) ) { return true; }
+		if ( false !== ( $state['active'] ?? null ) ) { return true; }
+		// Only the exact generation-bearing release postcondition can clear a
+		// lockdown. A legacy/malformed inactive-looking row is not proof.
+		$generation = $state['generation'] ?? null;
+		$released_at = $state['released_at'] ?? null;
+		if ( ! is_string( $generation )
+			|| ! preg_match( '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/D', $generation )
+			|| ! is_int( $released_at ) || $released_at <= 0 || $released_at > time() ) {
+			return true;
+		}
+		return false;
 	}
 
 	public static function compromise_watch( $user_id ) {

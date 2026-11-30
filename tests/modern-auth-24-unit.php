@@ -141,7 +141,7 @@ sauth_x24_has_all( $dpop, array(
 ), 'X-QA-24-11 DPoP' );
 
 /* X-QA-24-12 — attestation none never fabricates hardware trust. */
-sauth_x24_has_all( $fido, array( "'none' ===", "'hardware_backed'=>false", 'sauth_fido_metadata_lookup_v1' ), 'X-QA-24-12 FIDO trust' );
+sauth_x24_has_all( $fido, array( "'none' ===", "'hardware_backed'=>false", 'sauth_fido_metadata_lookup_v1', 'true !==', 'hardware_backed', 'catch ( Throwable $error )', '$certified' ), 'X-QA-24-12 FIDO trust' );
 sauth_x24_assert( false !== strpos( $passkeys, 'SAUTH_FIDO_Trust::assess' ) && false !== strpos( $runtime, 'SAUTH_FIDO_Trust::assess' ), 'X-QA-24-12 FIDO integrated' );
 
 /* X-QA-24-13 — exact HTTPS Related-Origin manifest, no wildcard/path. */
@@ -152,7 +152,10 @@ sauth_x24_has_all( $routes, array( "'^\\\\.well-known/webauthn/?$'", '/.well-kno
 sauth_x24_has_all( $modern, array(
 	'sauth_fedcm_verify_token_v1',
 	"'fedcm_server_verification_unavailable'",
-	'empty( $verified[\'verified\'] )',
+	'true !== ( $verified[\'verified\'] ?? null )',
+	'! is_int( $verified[\'user_id\'] ?? null )',
+	'$verified[\'user_id\'] <= 0',
+	'catch ( Throwable $error )',
 ), 'X-QA-24-14 FedCM verifier' );
 sauth_x24_assert( false !== strpos( $js, 'identity: { providers: [provider] }' ), 'X-QA-24-14 progressive FedCM browser path' );
 

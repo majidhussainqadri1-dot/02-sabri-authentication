@@ -109,6 +109,7 @@ final class SAUTH_Passkey_Runtime {
 			self::json_error( 'credential_public_key_invalid' );
 		}
 		$trust = class_exists( 'SAUTH_FIDO_Trust' ) ? SAUTH_FIDO_Trust::assess( (string) ( $parsed['aaguid'] ?? '' ), (string) $attestation['fmt'] ) : array( 'status'=>'unavailable','trust_level'=>'unverified','hardware_backed'=>false );
+		$hardware_backed = true === ( $trust['hardware_backed'] ?? null );
 
 		$lock = self::acquire_user_lock( $user_id, 'register' );
 		if ( empty( $lock ) ) {
@@ -151,7 +152,7 @@ final class SAUTH_Passkey_Runtime {
 								'discoverable' => 1,
 								'backup_eligible' => ! empty( $parsed['backup_eligible'] ) ? 1 : 0,
 								'backup_state' => ! empty( $parsed['backup_state'] ) ? 1 : 0,
-								'hardware_backed' => ! empty( $trust['hardware_backed'] ) ? 1 : 0,
+								'hardware_backed' => $hardware_backed ? 1 : 0,
 								'aaguid' => sanitize_key( (string) ( $parsed['aaguid'] ?? '' ) ),
 								'metadata_status' => sanitize_key( (string) ( $trust['status'] ?? 'unverified' ) ),
 								'trust_level' => sanitize_key( (string) ( $trust['trust_level'] ?? 'unverified' ) ),
