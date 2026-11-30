@@ -51,7 +51,11 @@ need(!SAUTH_Security_Orchestrator::clear_lockdown_by_canonical_recovery(17)&&$GL
 // WP multi-row metadata must not be classified by the first row.
 foreach ([
  ['absent',[],false],
- ['released',[['active'=>false]],false],
+ ['released',[['active'=>false,'generation'=>'11111111-1111-4111-8111-111111111111','released_at'=>time()]],false],
+ ['inactive missing generation',[['active'=>false,'released_at'=>time()]],true],
+ ['inactive invalid generation',[['active'=>false,'generation'=>'legacy','released_at'=>time()]],true],
+ ['inactive missing release timestamp',[['active'=>false,'generation'=>'11111111-1111-4111-8111-111111111111']],true],
+ ['inactive invalid release timestamp',[['active'=>false,'generation'=>'11111111-1111-4111-8111-111111111111','released_at'=>'now']],true],
  ['active',[['active'=>true]],true],
  ['released then active',[['active'=>false],['active'=>true]],true],
  ['active then released',[['active'=>true],['active'=>false]],true],
