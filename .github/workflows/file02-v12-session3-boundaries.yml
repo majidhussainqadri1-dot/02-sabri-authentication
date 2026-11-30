@@ -71,6 +71,12 @@ jobs:
           php tests/security/dpop-crypto-claim-failfirst.php
           php tests/security/v12-timeline-private-evidence-failfirst.php
           php tests/security/v12-timeline-read-failure-failfirst.php
+      - name: FIDO metadata verification must reject ambiguous provider values
+        if: always()
+        run: php -l tests/security/fido-trust-provider-failfirst.php && php tests/security/fido-trust-provider-failfirst.php
+      - name: Lockdown release requires exact generation and timestamp postcondition
+        if: always()
+        run: php -l tests/r358-recovery-owner-failure-regression.php && php tests/r358-recovery-owner-failure-regression.php
       - name: DPoP htu and JWK/alg strictness
         if: always()
         run: php tests/security/v12-dpop-htu-jwk-failfirst.php

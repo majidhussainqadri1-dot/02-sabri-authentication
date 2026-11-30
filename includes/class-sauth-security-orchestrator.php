@@ -121,7 +121,19 @@ final class SAUTH_Security_Orchestrator {
 		if ( ! is_array($states) || count($states) > 1 ) { return true; }
 		if ( array() === $states ) { return false; }
 		$state = reset($states);
-		return ! is_array($state) || false !== ($state['active'] ?? null);
+		if ( ! is_array( $state ) ) { return true; }
+		if ( true === ( $state['active'] ?? null ) ) { return true; }
+		if ( false !== ( $state['active'] ?? null ) ) { return true; }
+		// Only the exact generation-bearing release postcondition can clear a
+		// lockdown. A legacy/malformed inactive-looking row is not proof.
+		$generation = $state['generation'] ?? null;
+		$released_at = $state['released_at'] ?? null;
+		if ( ! is_string( $generation )
+			|| ! preg_match( '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/D', $generation )
+			|| ! is_int( $released_at ) || $released_at <= 0 || $released_at > time() ) {
+			return true;
+		}
+		return false;
 	}
 
 	public static function compromise_watch( $user_id ) {
