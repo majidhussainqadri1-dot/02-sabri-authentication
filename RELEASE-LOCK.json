@@ -117,9 +117,9 @@
     "File01 active production plugin directory is named STAGING-ONLY-NOT-FOR-LIVE; separate File01 governance review required"
   ],
   "cross_file_integration_evidence": {
-    "status": "repository_integration_green_exact_head",
-    "workflow_run_id": 46421983770,
-    "file02_sha": "90e97b46bce34be370730c2a406b5d95f80f04db",
+    "status": "pending_exact_head",
+    "workflow_run_id": 0,
+    "file02_sha": "",
     "file02_runtime": "1.4.0",
     "file02_database": "1.4.0",
     "file02_passkey_schema": "1.1.0",
@@ -137,7 +137,10 @@
     "mariadb": "11.4",
     "matrix_jobs": 6,
     "matrix_jobs_success": 6,
-    "scope": "Disposable GitHub CI only; no Hostinger Staging, Live deployment or owner approval inferred."
+    "scope": "Frozen R334 compatibility identity for the original File00 1.2.44 workflow; latest exact-head matrix evidence is stored separately below.",
+    "file00_sha": "738aa2ab4b8be3d6cfdb3ecd46c88aa8d9ece3a0",
+    "file00_runtime": "1.2.44",
+    "wordpress": "7.0"
   },
   "pre_route_fix_cross_file_integration_evidence": {
     "status": "repository_integration_green",
@@ -295,5 +298,28 @@
     "artifact_id": 15379791845,
     "production_acceptances_verified": 0,
     "live_defects_resolved": 0
+  },
+  "latest_cross_file_integration_evidence": {
+    "status": "repository_integration_green_exact_head",
+    "workflow_run_id": 46421983770,
+    "file02_sha": "90e97b46bce34be370730c2a406b5d95f80f04db",
+    "file02_runtime": "1.4.0",
+    "file02_database": "1.4.0",
+    "file02_passkey_schema": "1.1.0",
+    "file00_main_sha": "1fad051c86d530d558be3eb1890d3c6e67bce6e8",
+    "file00_main_runtime": "1.2.44",
+    "file00_candidate_shas": [
+      "5a8fea59e660f35f9a36c3c5a9956253825a824f",
+      "42c95b957de5cee28152763bb00074e23c3da6db"
+    ],
+    "file00_candidate_runtime": "1.2.47",
+    "wordpress_versions": [
+      "7.0.1",
+      "7.1.5"
+    ],
+    "mariadb": "11.4",
+    "matrix_jobs": 6,
+    "matrix_jobs_success": 6,
+    "scope": "Latest disposable GitHub CI evidence only; no Hostinger Staging, Live deployment or owner approval inferred."
   }
 }
