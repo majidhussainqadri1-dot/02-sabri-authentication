@@ -58,6 +58,9 @@ foreach ( (array) ( $data['requirements'] ?? array() ) as $row ) {
     }
 }
 f02_trace_must( count( $seen ) === 48, 'wrong number of identities' );
+f02_trace_must( count( (array) ( $data['correction_history'] ?? array() ) ) === 6, 'six source correction records must be disclosed' );
+f02_trace_must( ( $data['review_checkpoint']['production_acceptances_verified'] ?? -1 ) === 0, 'source CI must not fabricate production acceptance' );
+f02_trace_must( ( $data['latest_live_snapshot']['live_retest'] ?? true ) === false, 'live retest must remain explicitly unperformed' );
 f02_trace_must( $classes === array( 'FR' => 12, 'NFR' => 10, 'CEN' => 2, 'X24' => 24 ), 'wrong group counts' );
 f02_trace_must(
     ( $states['implemented_candidate'] ?? 0 ) === 28 &&
